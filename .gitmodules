@@ -1,0 +1,3 @@
+[submodule "equation-parser"]
+	path = equation-parser
+	url = https://github.com/SofiaCetin/equation-solver

@@ -21,6 +21,9 @@ void keyboard_controls(int keycode);
 /*  boucle infinie.*/
 int main(int argc, char ** argv) {
   /* tentative de création d'une fenêtre pour GL4Dummies */
+  if (argc != 2){
+    exit(1);
+  }
   if(!gl4duwCreateWindow(argc, argv, /* args du programme */
 			 "OpenGraphL", /* titre */
 			 0, 0, WIDTH, HEIGHT, /* x,y, largeur, heuteur */
