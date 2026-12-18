@@ -11,8 +11,11 @@
 #define HEIGHT 400
 #define WIDTH 400
 
+static Graph* graph = NULL;
+
 void ciao(void);
 void dessine(void);
+void keyboard_controls(int keycode);
 
 
 /*  boucle infinie.*/
@@ -28,22 +31,68 @@ int main(int argc, char ** argv) {
     return 1;/* code d'erreur - echec d'ouverture de fenêtre */
   }
   gl4dpInitScreen();
-  gl4dpClearScreenWith(_rgba(255, 255, 255, 0));
+  graph = create_graph(20, gl4dpGetWidth() / 2, gl4dpGetHeight() / 2, _rgb(255, 255, 255), _rgb(255, 255, 255));
+  if (graph == NULL){
+    exit(1);
+  }
+  gl4dpClearScreenWith(_rgb(255, 255, 255));
   atexit(ciao);
+  gl4duwKeyDownFunc(keyboard_controls);
   gl4duwDisplayFunc(dessine);
   gl4duwMainLoop();
   return 0;
 }
 
-/*!\brief appelée au moment de sortir du programme (atexit), elle
- *  libère les éléments utilisés par GL4Dummies.*/
 void ciao(void) {
+  free_graph(&graph);
   gl4duClean(GL4DU_ALL);
 }
 
-/*!\brief fonction appelée à chaque display par la gl4duwMainLoop.*/
 void dessine(void){
-  Graph* graph = create_graph(20, WIDTH / 2, HEIGHT / 2, _rgba(255, 255, 255, 255), _rgba(255, 255, 255, 255));
-  draw_graph(graph, WIDTH, HEIGHT);
+  draw_graph(graph);
   gl4dpUpdateScreen(NULL);
 }
+
+void keyboard_controls(int keycode){
+  if (graph == NULL){
+    exit(1);
+  }
+
+  switch(keycode){
+
+    case GL4DK_z:
+      // Zoom out
+      change_graph_scale(graph, graph->scale + (graph->scale / 3));
+      break;
+
+    case GL4DK_a:
+      // Zoom in
+      change_graph_scale(graph, graph->scale - (graph->scale / 3));
+      break;
+
+    case GL4DK_UP:
+      // Move up
+      change_graph_origin(graph, graph->origin_x - graph->scale, graph->origin_y);
+      break;
+
+    case GL4DK_DOWN:
+      // Move down
+      change_graph_origin(graph, graph->origin_x + graph->scale, graph->origin_y);
+      break;
+
+    case GL4DK_LEFT:
+      // Move left
+      change_graph_origin(graph, graph->origin_x, graph->origin_y + graph->scale);
+      break;
+
+    case GL4DK_RIGHT:
+      // Move right
+      change_graph_origin(graph, graph->origin_x, graph->origin_y - graph->scale);
+      break;
+
+    default:
+      break;
+
+  }
+}
+
