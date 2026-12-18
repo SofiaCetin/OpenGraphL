@@ -43,7 +43,7 @@ void ciao(void) {
 
 /*!\brief fonction appelée à chaque display par la gl4duwMainLoop.*/
 void dessine(void){
-  Graph* graph = create_graph(100, WIDTH / 2, HEIGHT / 2, _rgba(255, 255, 255, 255), _rgba(255, 255, 255, 255));
+  Graph* graph = create_graph(20, WIDTH / 2, HEIGHT / 2, _rgba(255, 255, 255, 255), _rgba(255, 255, 255, 255));
   draw_graph(graph, WIDTH, HEIGHT);
   gl4dpUpdateScreen(NULL);
 }
