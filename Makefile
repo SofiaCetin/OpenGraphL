@@ -17,7 +17,7 @@ CPPFLAGS = -I. -Iinclude
 LDFLAGS = -lm
 # définition des fichiers et dossiers
 PACKNAME = sc_00_03
-PROGNAME = paint
+PROGNAME = opengraphl
 VERSION = 0.1
 distdir = $(PACKNAME)_$(PROGNAME)-$(VERSION)
 HEADERS = $(wildcard include/*.h)
