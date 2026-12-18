@@ -72,22 +72,22 @@ void keyboard_controls(int keycode){
 
     case GL4DK_UP:
       // Move up
-      change_graph_origin(graph, graph->origin_x - graph->scale, graph->origin_y);
+      change_graph_origin(graph, graph->origin_x, graph->origin_y - graph->scale);
       break;
 
     case GL4DK_DOWN:
       // Move down
-      change_graph_origin(graph, graph->origin_x + graph->scale, graph->origin_y);
+      change_graph_origin(graph, graph->origin_x, graph->origin_y + graph->scale);
       break;
 
     case GL4DK_LEFT:
       // Move left
-      change_graph_origin(graph, graph->origin_x, graph->origin_y + graph->scale);
+      change_graph_origin(graph, graph->origin_x + graph->scale, graph->origin_y);
       break;
 
     case GL4DK_RIGHT:
       // Move right
-      change_graph_origin(graph, graph->origin_x, graph->origin_y - graph->scale);
+      change_graph_origin(graph, graph->origin_x - graph->scale, graph->origin_y);
       break;
 
     default:

@@ -20,9 +20,9 @@ void draw_graph(Graph* graph){
     // First step: draw the grid
     
     // x axis
-    for (int i = graph->origin_x % graph->scale; i < s_h; i += graph->scale){
-        if (i == graph->origin_x){
-            drawHorizontalLine(0, s_w, i, _rgb(255, 0, 0));
+    for (int i = graph->origin_y % graph->scale; i < s_h; i += graph->scale){
+        if (i == graph->origin_y){
+            drawHorizontalLine(0, s_w, i, _rgb(0, 0, 255));
         }
         else{
             drawHorizontalLine(0, s_w, i, _rgb(200, 200, 200));
@@ -30,9 +30,9 @@ void draw_graph(Graph* graph){
     }
 
     // y axis
-    for (int i = graph->origin_y % graph->scale; i < s_w; i += graph->scale){
-        if (i == graph->origin_y){
-            drawVerticalLine(0, s_h, i, _rgb(0, 0, 255));
+    for (int i = graph->origin_x % graph->scale; i < s_w; i += graph->scale){
+        if (i == graph->origin_x){
+            drawVerticalLine(0, s_h, i, _rgb(255, 0, 0));
         }
         else{
             drawVerticalLine(0, s_h, i, _rgb(200, 200, 200));
