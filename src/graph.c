@@ -18,26 +18,32 @@ void draw_graph(Graph* graph){
     gl4dpClearScreenWith(_rgb(255, 255, 255));
     int s_w = gl4dpGetWidth(), s_h = gl4dpGetHeight();
     // First step: draw the grid
-    
+
     // x axis
     for (int i = graph->origin_y % graph->scale; i < s_h; i += graph->scale){
-        if (i == graph->origin_y){
-            drawHorizontalLine(0, s_w, i, _rgb(0, 0, 255));
-        }
-        else{
-            drawHorizontalLine(0, s_w, i, _rgb(200, 200, 200));
-        }
+        drawHorizontalLine(0, s_w, i, _rgb(200, 200, 200));
     }
 
     // y axis
     for (int i = graph->origin_x % graph->scale; i < s_w; i += graph->scale){
-        if (i == graph->origin_x){
-            drawVerticalLine(0, s_h, i, _rgb(255, 0, 0));
-        }
-        else{
-            drawVerticalLine(0, s_h, i, _rgb(200, 200, 200));
-        }
+        drawVerticalLine(0, s_h, i, _rgb(200, 200, 200));
     }
+
+    // Second step: draw the origins
+
+    //x axis
+    int i = 0;
+    while (i != graph->origin_y && i < s_h){
+        i++;
+    }
+    drawHorizontalLine(0, s_w, i, _rgb(0, 0, 255));
+
+    // y axis
+    i = 0;
+    while (i != graph->origin_x && i < s_w){
+        i++;
+    }
+    drawVerticalLine(0, s_h, i, _rgb(255, 0, 0));
 
     gl4dpScreenHasChanged();
 }
