@@ -13,6 +13,10 @@ typedef struct Graph {
 
 Graph* create_graph(int scale, int origin_x, int origin_y, GLuint x_axis_color, GLuint y_axis_color);
 void change_graph_color(Graph* graph, GLuint x_col, GLuint y_col);
-void draw_graph(Graph* graph, int s_w, int s_h);
+void change_graph_scale(Graph* graph, int new_scale);
+void change_graph_origin(Graph* graph, int new_x_origin, int new_y_origin);
+void draw_graph(Graph* graph);
+void free_graph(Graph** graph);
+
 
 #endif
