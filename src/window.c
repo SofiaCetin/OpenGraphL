@@ -8,8 +8,8 @@
 #include "toolbar.h"
 #include "graph.h"
 
-#define HEIGHT 400
-#define WIDTH 400
+#define WIDTH 640
+#define HEIGHT 480
 
 static Graph* graph = NULL;
 

@@ -23,7 +23,8 @@ distdir = $(PACKNAME)_$(PROGNAME)-$(VERSION)
 HEADERS = $(wildcard include/*.h)
 SOURCES = src/window.c \
 		  src/graph.c  \
-		  src/misc.c
+		  src/misc.c   \
+		  src/gui.c
 MSVCSRC = $(patsubst %,<ClCompile Include=\"%\\\" \\/>,$(SOURCES))
 OBJ = $(SOURCES:.c=.o)
 DOXYFILE = documentation/Doxyfile
