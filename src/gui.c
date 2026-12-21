@@ -1,5 +1,6 @@
 #include "tiny4D.h"
 #include "gui.h"
+#include "misc.h"
 
 Toolbar* create_toolbar(int x, int y, int spacing){
     Toolbar* res = malloc(sizeof *res);
@@ -55,9 +56,8 @@ void draw_button(Button* btn){
 
     for (int row = 0; row < btn->h; row++){
         for (int col = 0; col < btn->w; col++){
-            if (btn->icon[(btn->h - 1 - row) * btn->w + col]) {
-                gl4dpSetColor(btn->icon[(btn->h - 1 - row) * btn->w + col]);
-                gl4dpPutPixel(btn->x + col, btn->y + row);
+            if (btn->icon[(btn->h - 1 - row) * btn->w + col]){
+                _put_pixel(btn->x + col, btn->y + row, btn->icon[(btn->h - 1 - row) * btn->w + col]);
             }
         }
     }
@@ -89,20 +89,4 @@ void free_toolbar(Toolbar** tbar){
     (*tbar)->i_el = 0;
     free(*tbar);
     *tbar = NULL;
-}
-
-GLuint* bmp_to_tab(const char *path, int *w, int *h){
-    SDL_Surface *s = SDL_LoadBMP(path);
-    if (!s) return NULL;
-    *w = s->w;
-    *h = s->h;
-    int n = s->w * s->h;
-    GLuint* tab = malloc(n * sizeof(GLuint));
-    Uint8 r, g, b;
-    for (int i = 0; i < n; i++) {
-        SDL_GetRGB(((Uint32 *)s->pixels)[i], s->format, &r, &g, &b);
-        tab[i] = (r == 255 && g == 255 && b == 255) ? 0 : _rgb(r, g, b);
-    }
-    SDL_FreeSurface(s);
-    return tab;
 }

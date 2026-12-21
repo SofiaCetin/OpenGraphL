@@ -23,6 +23,8 @@ void drawVerticalLine(int start_y, int end_y, int x, GLuint color){
 }
 
 void drawBresenhamLine(int x1, int y1, int x2, int y2, GLuint color){
+    // Bresenham algorithm
+    
     int s_w = gl4dpGetWidth(), s_h = gl4dpGetHeight();
     int dx = abs(x2 - x1);
     int dy = abs(y2 - y1);
@@ -56,4 +58,20 @@ void drawBresenhamLine(int x1, int y1, int x2, int y2, GLuint color){
             y1 += pasY;
         }
     }
+}
+
+GLuint* bmp_to_tab(const char *path, int *w, int *h){
+    SDL_Surface *s = SDL_LoadBMP(path);
+    if (!s) return NULL;
+    *w = s->w;
+    *h = s->h;
+    int n = s->w * s->h;
+    GLuint* tab = malloc(n * sizeof(GLuint));
+    Uint8 r, g, b;
+    for (int i = 0; i < n; i++) {
+        SDL_GetRGB(((Uint32 *)s->pixels)[i], s->format, &r, &g, &b);
+        tab[i] = (r == 255 && g == 255 && b == 255) ? 0 : _rgb(r, g, b);
+    }
+    SDL_FreeSurface(s);
+    return tab;
 }

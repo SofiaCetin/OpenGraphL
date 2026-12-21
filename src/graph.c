@@ -61,6 +61,8 @@ void change_graph_origin(Graph* graph, int new_x_origin, int new_y_origin){
 }
 
 void change_graph_scale(Graph* graph, int new_scale){
+    // On a limit range because of a segfault(might fix that later if possible)
+
     if (new_scale > 2 && new_scale < 200){
         int old_scale = graph->scale;
         int cx = gl4dpGetWidth() / 2;

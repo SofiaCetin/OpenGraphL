@@ -23,12 +23,15 @@ typedef struct Toolbar{
     int x, y, w, h;
 }Toolbar;
 
+// Buttons functions
+
 Button create_button(const char *icon_path);
 void draw_button(Button* btn);
-GLuint* bmp_to_tab(const char *path, int *w, int *h);
 void append_button(Toolbar* tbar, Button button);
 void modify_icon(Button* btn, GLuint* new_icon);
 void free_button(Button* btn);
+
+// Toolbar functions
 
 Toolbar* create_toolbar(int x, int y, int spacing);
 void draw_toolbar(Toolbar* tbar);
