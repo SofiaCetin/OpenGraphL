@@ -5,18 +5,19 @@
  */
 
 #include "tiny4D.h"
-#include "toolbar.h"
 #include "graph.h"
+#include "gui.h"
 
 #define WIDTH 640
 #define HEIGHT 480
 
 static Graph* graph = NULL;
+static Toolbar* toolbar = NULL;
+static Button zoom_in, zoom_out, magic_pen, settings, reset_pos;
 
 void ciao(void);
 void dessine(void);
 void keyboard_controls(int keycode);
-
 
 /*  boucle infinie.*/
 int main(int argc, char ** argv) {
@@ -34,7 +35,22 @@ int main(int argc, char ** argv) {
     return 1;/* code d'erreur - echec d'ouverture de fenêtre */
   }
   gl4dpInitScreen();
+  int tb_spacing = 10;
   graph = create_graph(20, gl4dpGetWidth() / 2, gl4dpGetHeight() / 2, _rgb(255, 255, 255), _rgb(255, 255, 255));
+  toolbar = create_toolbar((WIDTH - (BUTTONS_WIDTH * NB_BUTTONS) - (tb_spacing * (NB_BUTTONS - 1))) - 5, 5, tb_spacing);
+
+  zoom_in = create_button("assets/plus.bmp");
+  zoom_out = create_button("assets/minus.bmp");
+  magic_pen = create_button("assets/magic-pen.bmp");
+  settings = create_button("assets/settings.bmp");
+  reset_pos = create_button("assets/rotate-ccw.bmp");
+
+  append_button(toolbar, zoom_in);
+  append_button(toolbar, zoom_out);
+  append_button(toolbar, magic_pen);
+  append_button(toolbar, settings);
+  append_button(toolbar, reset_pos);
+
   if (graph == NULL){
     exit(1);
   }
@@ -48,11 +64,13 @@ int main(int argc, char ** argv) {
 
 void ciao(void) {
   free_graph(&graph);
+  free_toolbar(&toolbar);
   gl4duClean(GL4DU_ALL);
 }
 
 void dessine(void){
   draw_graph(graph);
+  draw_toolbar(toolbar);
   gl4dpUpdateScreen(NULL);
 }
 
