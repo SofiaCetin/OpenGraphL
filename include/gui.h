@@ -12,6 +12,8 @@ typedef enum Icons{
 }Icons;
 
 typedef struct Button{
+    Icons type;
+    void (*function)(void);
     GLuint* icon;
     int x, y, w, h;
 }Button;
@@ -25,7 +27,7 @@ typedef struct Toolbar{
 
 // Buttons functions
 
-Button create_button(const char *icon_path);
+Button create_button(const char *icon_path, Icons type, void (*function)(void));
 void draw_button(Button* btn);
 void append_button(Toolbar* tbar, Button button);
 void modify_icon(Button* btn, GLuint* new_icon);

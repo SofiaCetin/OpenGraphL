@@ -31,11 +31,13 @@ void append_button(Toolbar* tbar, Button button){
     tbar->i_el++;
 }
 
-Button create_button(const char *icon_path){
+Button create_button(const char *icon_path, Icons type, void (*function)(void)){
     int w, h;
     Button res;
     GLuint* icon = bmp_to_tab(icon_path, &w, &h);
+    res.type = type;
     res.icon = icon;
+    res.function = function;
     res.w = w;
     res.h = h;
 
