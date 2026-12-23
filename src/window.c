@@ -90,12 +90,12 @@ void keyboard_controls(int keycode){
     switch(keycode){
 
         case GL4DK_z:
-        // Zoom out
+        // Zoom in
         change_graph_scale(graph, graph->scale + (graph->scale / 3));
         break;
 
         case GL4DK_a:
-        // Zoom in
+        // Zoom out
         change_graph_scale(graph, graph->scale - (graph->scale / 3));
         break;
 
@@ -169,11 +169,11 @@ void click(int button, int state, int x, int y){
 }
 
 void _zoom_in(void){
-    change_graph_scale(graph, graph->scale - (graph->scale / 3));
+    change_graph_scale(graph, graph->scale + (graph->scale / 3));
 }
 
 void _zoom_out(void){
-    change_graph_scale(graph, graph->scale + (graph->scale / 3));
+    change_graph_scale(graph, graph->scale - (graph->scale / 3));
 }
 
 void _magic_pen(void){
