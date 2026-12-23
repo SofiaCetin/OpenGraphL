@@ -7,6 +7,7 @@ typedef struct Graph {
     int scale;
     int origin_x;
     int origin_y;
+    char* function;
     GLuint x_axis_color;
     GLuint y_axis_color;
 } Graph;

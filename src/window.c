@@ -9,7 +9,8 @@ static Graph* graph = NULL;
 static Toolbar* toolbar = NULL;
 static SDL_Cursor* arrow_cursor;
 static SDL_Cursor* hand_cursor;
-static Button zoom_in, zoom_out, magic_pen, settings, reset_pos;
+static Button zoom_in, zoom_out, magic_pen, reset_pos;
+static int freeze_window = 0;
 
 void ciao(void);
 void dessine(void);
@@ -18,7 +19,6 @@ void click(int button, int state, int x, int y);
 void _zoom_in(void);
 void _zoom_out(void);
 void _magic_pen(void);
-void _settings(void);
 void _reset_pos(void);
 void keyboard_controls(int keycode);
 int mouse_on_btn(int mouse_x, int mouse_y, Button* button);
@@ -48,13 +48,11 @@ int main(int argc, char ** argv) {
     zoom_in = create_button("assets/plus.bmp", ZoomIn, *_zoom_in);
     zoom_out = create_button("assets/minus.bmp", ZoomOut, *_zoom_out);
     magic_pen = create_button("assets/magic-pen.bmp", MagicPen, *_magic_pen);
-    settings = create_button("assets/settings.bmp", Settings, *_settings);
     reset_pos = create_button("assets/rotate-ccw.bmp", ResetPos, *_reset_pos);
 
     append_button(toolbar, zoom_in);
     append_button(toolbar, zoom_out);
     append_button(toolbar, magic_pen);
-    append_button(toolbar, settings);
     append_button(toolbar, reset_pos);
 
     if (graph == NULL){
@@ -85,6 +83,10 @@ void dessine(void){
 void keyboard_controls(int keycode){
     if (graph == NULL){
         exit(1);
+    }
+
+    if (freeze_window){
+        return;
     }
 
     switch(keycode){
@@ -140,7 +142,7 @@ int mouse_on_btn(int mouse_x, int mouse_y, Button* button){
 }
 
 void hover(int x, int y){
-    if (toolbar == NULL){
+    if (toolbar == NULL || freeze_window){
         return;
     }
 
@@ -178,10 +180,6 @@ void _zoom_out(void){
 
 void _magic_pen(void){
     printf("magic pen");
-}
-
-void _settings(void){
-    printf("settings");
 }
 
 void _reset_pos(void){

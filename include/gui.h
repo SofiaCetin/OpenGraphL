@@ -1,13 +1,12 @@
 #include "tiny4D.h"
 
-#define NB_BUTTONS 5
+#define NB_BUTTONS 4
 #define BUTTONS_WIDTH 32
 
 typedef enum Icons{
     ZoomIn,
     ZoomOut,
     MagicPen,
-    Settings,
     ResetPos
 }Icons;
 
