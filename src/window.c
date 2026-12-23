@@ -1,6 +1,7 @@
 #include "tiny4D.h"
 #include "graph.h"
 #include "gui.h"
+#include "misc.h"
 
 #define WIDTH 640
 #define HEIGHT 480
@@ -8,6 +9,7 @@
 static Graph* graph = NULL;
 static Toolbar* toolbar = NULL;
 static int default_scale, default_x, default_y;
+static int drawing;
 static SDL_Cursor* arrow_cursor;
 static SDL_Cursor* hand_cursor;
 static Button zoom_in, zoom_out, magic_pen, reset_pos;
@@ -15,6 +17,7 @@ static Button zoom_in, zoom_out, magic_pen, reset_pos;
 void ciao(void);
 void dessine(void);
 void hover(int x, int y);
+void motion(int x, int y);
 void click(int button, int state, int x, int y);
 void _zoom_in(void);
 void _zoom_out(void);
@@ -22,6 +25,8 @@ void _magic_pen(void);
 void _reset_pos(void);
 void keyboard_controls(int keycode);
 int mouse_on_btn(int mouse_x, int mouse_y, Button* button);
+static void put_pixel_from_mouse(int x, int y);
+static int last_pen_x, last_pen_y;
 
 int main(int argc, char ** argv) {
     if (argc != 2){
@@ -42,6 +47,9 @@ int main(int argc, char ** argv) {
     }
 
     int tb_spacing = 10;
+    last_pen_x = -1;
+    last_pen_y = -1;
+    drawing = 0;
     default_scale = 20;
     default_x = gl4dpGetWidth() / 2;
     default_y = gl4dpGetHeight() / 2;
@@ -64,6 +72,7 @@ int main(int argc, char ** argv) {
     gl4dpClearScreenWith(_rgb(255, 255, 255));
     atexit(ciao);
     gl4duwPassiveMotionFunc(hover);
+    gl4duwMotionFunc(motion);
     gl4duwMouseFunc(click);
     gl4duwKeyDownFunc(keyboard_controls);
     gl4duwDisplayFunc(dessine);
@@ -78,7 +87,9 @@ void ciao(void) {
 }
 
 void dessine(void){
-    draw_graph(graph);
+    if (!drawing){
+        draw_graph(graph);
+    }
     draw_toolbar(toolbar);
     gl4dpUpdateScreen(NULL);
 }
@@ -86,6 +97,10 @@ void dessine(void){
 void keyboard_controls(int keycode){
     if (graph == NULL){
         exit(1);
+    }
+
+    if (drawing){
+        return;
     }
 
     switch(keycode){
@@ -131,7 +146,7 @@ int mouse_on_btn(int mouse_x, int mouse_y, Button* button){
         return 0;
     }
 
-    if(mouse_x >= button->x && mouse_x <= (button->x + button->w) &&
+    if (mouse_x >= button->x && mouse_x <= (button->x + button->w) &&
         mouse_y >= button->y && mouse_y <= (button->y + button->h)){
         return 1;
     }
@@ -141,7 +156,7 @@ int mouse_on_btn(int mouse_x, int mouse_y, Button* button){
 }
 
 void hover(int x, int y){
-    if (toolbar == NULL){
+    if (toolbar == NULL || drawing){
         return;
     }
 
@@ -157,15 +172,33 @@ void hover(int x, int y){
 }
 
 void click(int button, int state, int x, int y){
+
+    if (button == GL4D_BUTTON_LEFT && state == SDL_RELEASED && drawing){
+        last_pen_x = -1;
+        last_pen_y = -1;
+        return;
+    }
+
     // Inversion des coordonnées(en SDL, y=0 se situe en haut)
     y = gl4dpGetHeight() - 1 - y;
     if (button == GL4D_BUTTON_LEFT && state == SDL_PRESSED){
         for (int i = 0; i < toolbar->i_el; i++){
-            if (mouse_on_btn(x, y, &(toolbar->list[i]))){
-                (toolbar->list[i]).function();
+            Button* btn = &(toolbar->list[i]);
+            if (mouse_on_btn(x, y, btn) && !drawing){
+                btn->function();
+                return;
+            }
+            if (mouse_on_btn(x, y, btn) && btn->type == MagicPen && drawing){
+                btn->function();
                 return;
             }
         }
+    }
+}
+
+void motion(int x, int y){
+    if (drawing){
+        put_pixel_from_mouse(x, y);
     }
 }
 
@@ -178,10 +211,28 @@ void _zoom_out(void){
 }
 
 void _magic_pen(void){
-    printf("magic pen");
+    if (drawing){
+        drawing = 0;
+        return;
+    }
+    drawing = 1;
 }
 
 void _reset_pos(void){
     change_graph_scale(graph, default_scale);
     change_graph_origin(graph, default_x, default_y);
+}
+
+static void put_pixel_from_mouse(int x, int y){
+
+    // Inversion des coordonnées(en SDL, y=0 se situe en haut)
+    y = gl4dpGetHeight() - 1 - y;
+    if (last_pen_x < 0){
+        last_pen_x = x;
+        last_pen_y = y;
+    }
+    drawBresenhamLine(last_pen_x, last_pen_y, x, y, _rgb(0, 0, 0));
+    gl4dpScreenHasChanged();
+    last_pen_x = x;
+    last_pen_y = y;
 }
