@@ -7,10 +7,10 @@
 
 static Graph* graph = NULL;
 static Toolbar* toolbar = NULL;
+static int default_scale, default_x, default_y;
 static SDL_Cursor* arrow_cursor;
 static SDL_Cursor* hand_cursor;
 static Button zoom_in, zoom_out, magic_pen, reset_pos;
-static int freeze_window = 0;
 
 void ciao(void);
 void dessine(void);
@@ -25,7 +25,7 @@ int mouse_on_btn(int mouse_x, int mouse_y, Button* button);
 
 int main(int argc, char ** argv) {
     if (argc != 2){
-        printf("usage: ./opengraphl EXPRESSION");
+        printf("usage: ./opengraphl EXPRESSION\nexample: ./opengraphl 2x+3");
         return 1;
     }
 
@@ -42,7 +42,10 @@ int main(int argc, char ** argv) {
     }
 
     int tb_spacing = 10;
-    graph = create_graph(20, gl4dpGetWidth() / 2, gl4dpGetHeight() / 2, _rgb(255, 255, 255), _rgb(255, 255, 255));
+    default_scale = 20;
+    default_x = gl4dpGetWidth() / 2;
+    default_y = gl4dpGetHeight() / 2;
+    graph = create_graph(default_scale, default_x, default_y, argv[1], _rgb(255, 255, 255), _rgb(255, 255, 255));
     toolbar = create_toolbar((WIDTH - (BUTTONS_WIDTH * NB_BUTTONS) - (tb_spacing * (NB_BUTTONS - 1))) - 5, 5, tb_spacing);
 
     zoom_in = create_button("assets/plus.bmp", ZoomIn, *_zoom_in);
@@ -83,10 +86,6 @@ void dessine(void){
 void keyboard_controls(int keycode){
     if (graph == NULL){
         exit(1);
-    }
-
-    if (freeze_window){
-        return;
     }
 
     switch(keycode){
@@ -142,7 +141,7 @@ int mouse_on_btn(int mouse_x, int mouse_y, Button* button){
 }
 
 void hover(int x, int y){
-    if (toolbar == NULL || freeze_window){
+    if (toolbar == NULL){
         return;
     }
 
@@ -183,5 +182,6 @@ void _magic_pen(void){
 }
 
 void _reset_pos(void){
-    printf("reset pos");
+    change_graph_scale(graph, default_scale);
+    change_graph_origin(graph, default_x, default_y);
 }

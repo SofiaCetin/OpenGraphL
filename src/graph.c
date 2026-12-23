@@ -1,7 +1,7 @@
 #include "graph.h"
 #include "misc.h"
 
-Graph* create_graph(int scale, int origin_x, int origin_y, GLuint x_axis_color, GLuint y_axis_color){
+Graph* create_graph(int scale, int origin_x, int origin_y, char* expr, GLuint x_axis_color, GLuint y_axis_color){
     Graph* new = malloc(sizeof *new);
     if (new == NULL){
         exit(1);
@@ -9,6 +9,7 @@ Graph* create_graph(int scale, int origin_x, int origin_y, GLuint x_axis_color, 
     new->scale = scale;
     new->origin_x = origin_x;
     new->origin_y = origin_y;
+    new->function = expr;
     new->x_axis_color = x_axis_color;
     new->y_axis_color = y_axis_color;
     return new;
