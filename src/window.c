@@ -10,6 +10,13 @@ static Graph* graph = NULL;
 static Toolbar* toolbar = NULL;
 static int default_scale, default_x, default_y;
 static int drawing;
+static int icon_w;
+static int icon_h;
+static GLuint* I_zoom_in;
+static GLuint* I_zoom_out;
+static GLuint* I_magic_pen;
+static GLuint* I_magic_pen_on;
+static GLuint* I_reset_pos;
 static SDL_Cursor* arrow_cursor;
 static SDL_Cursor* hand_cursor;
 static Button zoom_in, zoom_out, magic_pen, reset_pos;
@@ -56,10 +63,16 @@ int main(int argc, char ** argv) {
     graph = create_graph(default_scale, default_x, default_y, argv[1], _rgb(255, 255, 255), _rgb(255, 255, 255));
     toolbar = create_toolbar((WIDTH - (BUTTONS_WIDTH * NB_BUTTONS) - (tb_spacing * (NB_BUTTONS - 1))) - 5, 5, tb_spacing);
 
-    zoom_in = create_button("assets/plus.bmp", ZoomIn, *_zoom_in);
-    zoom_out = create_button("assets/minus.bmp", ZoomOut, *_zoom_out);
-    magic_pen = create_button("assets/magic-pen.bmp", MagicPen, *_magic_pen);
-    reset_pos = create_button("assets/rotate-ccw.bmp", ResetPos, *_reset_pos);
+    I_zoom_in = bmp_to_tab("assets/plus.bmp", &icon_w, &icon_h);
+    I_zoom_out = bmp_to_tab("assets/minus.bmp", &icon_w, &icon_h);
+    I_magic_pen = bmp_to_tab("assets/magic-pen.bmp", &icon_w, &icon_h);
+    I_magic_pen_on = bmp_to_tab("assets/magic-pen-on.bmp", &icon_w, &icon_h);
+    I_reset_pos = bmp_to_tab("assets/rotate-ccw.bmp", &icon_w, &icon_h);
+
+    zoom_in = create_button(I_zoom_in, icon_w, icon_h, ZoomIn, *_zoom_in);
+    zoom_out = create_button(I_zoom_out, icon_w, icon_h, ZoomOut, *_zoom_out);
+    magic_pen = create_button(I_magic_pen, icon_w, icon_h, MagicPen, *_magic_pen);
+    reset_pos = create_button(I_reset_pos, icon_w, icon_h, ResetPos, *_reset_pos);
 
     append_button(toolbar, zoom_in);
     append_button(toolbar, zoom_out);
@@ -211,20 +224,20 @@ void _zoom_out(void){
 }
 
 void _magic_pen(void){
-    if (drawing){
-        drawing = 0;
-        return;
+    drawing = !drawing;
+    for (int i = 0; i < toolbar->i_el; i++){
+        if (toolbar->list[i].type == MagicPen){
+            modify_icon(&toolbar->list[i], drawing ? I_magic_pen_on : I_magic_pen);
+            break;
+        }
     }
-    drawing = 1;
 }
-
 void _reset_pos(void){
     change_graph_scale(graph, default_scale);
     change_graph_origin(graph, default_x, default_y);
 }
 
 static void put_pixel_from_mouse(int x, int y){
-
     // Inversion des coordonnées(en SDL, y=0 se situe en haut)
     y = gl4dpGetHeight() - 1 - y;
     if (last_pen_x < 0){

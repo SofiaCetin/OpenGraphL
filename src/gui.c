@@ -31,10 +31,8 @@ void append_button(Toolbar* tbar, Button button){
     tbar->i_el++;
 }
 
-Button create_button(const char *icon_path, Icons type, void (*function)(void)){
-    int w, h;
+Button create_button(GLuint* icon, int w, int h, Icon type, void (*function)(void)){
     Button res;
-    GLuint* icon = bmp_to_tab(icon_path, &w, &h);
     res.type = type;
     res.icon = icon;
     res.function = function;
@@ -48,7 +46,7 @@ void modify_icon(Button* btn, GLuint* new_icon){
     if (btn == NULL || new_icon == NULL){
         exit(1);
     }
-    *btn->icon = *new_icon;
+    btn->icon = new_icon;
 }
 
 void draw_button(Button* btn){
@@ -79,6 +77,7 @@ void draw_toolbar(Toolbar* tbar){
     for (int i = 0; i < tbar->i_el; i++) {
         draw_button(&tbar->list[i]);
     }
+    gl4dpScreenHasChanged();
 }
 
 void free_toolbar(Toolbar** tbar){

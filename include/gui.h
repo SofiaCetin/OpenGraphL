@@ -3,15 +3,15 @@
 #define NB_BUTTONS 4
 #define BUTTONS_WIDTH 32
 
-typedef enum Icons{
+typedef enum Icon{
     ZoomIn,
     ZoomOut,
     MagicPen,
     ResetPos
-}Icons;
+}Icon;
 
 typedef struct Button{
-    Icons type;
+    Icon type;
     void (*function)(void);
     GLuint* icon;
     int x, y, w, h;
@@ -26,7 +26,7 @@ typedef struct Toolbar{
 
 // Buttons functions
 
-Button create_button(const char *icon_path, Icons type, void (*function)(void));
+Button create_button(GLuint* icon, int w, int h, Icon type, void (*function)(void));
 void draw_button(Button* btn);
 void append_button(Toolbar* tbar, Button button);
 void modify_icon(Button* btn, GLuint* new_icon);
