@@ -156,7 +156,16 @@ void hover(int x, int y){
 }
 
 void click(int button, int state, int x, int y){
-    printf("vous avez cliqué");
+    // Inversion des coordonnées(en SDL, y=0 se situe en haut)
+    y = gl4dpGetHeight() - 1 - y;
+    if (button == GL4D_BUTTON_LEFT && state == SDL_PRESSED){
+        for (int i = 0; i < toolbar->i_el; i++){
+            if (mouse_on_btn(x, y, &(toolbar->list[i]))){
+                (toolbar->list[i]).function();
+                return;
+            }
+        }
+    }
 }
 
 void _zoom_in(void){
