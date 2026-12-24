@@ -24,7 +24,8 @@ HEADERS = $(wildcard include/*.h)
 SOURCES = src/window.c \
 		  src/graph.c  \
 		  src/misc.c   \
-		  src/gui.c
+		  src/gui.c	   \
+		  src/script.c
 MSVCSRC = $(patsubst %,<ClCompile Include=\"%\\\" \\/>,$(SOURCES))
 OBJ = $(SOURCES:.c=.o)
 DOXYFILE = documentation/Doxyfile

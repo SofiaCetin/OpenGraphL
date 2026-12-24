@@ -232,6 +232,7 @@ void _magic_pen(void){
         }
     }
 }
+
 void _reset_pos(void){
     change_graph_scale(graph, default_scale);
     change_graph_origin(graph, default_x, default_y);
