@@ -2,12 +2,15 @@
 #  define _GRAPH_H
 
 #include "tiny4D.h"
+#include "tree.h"
 
 typedef struct Graph {
     int scale;
     int origin_x;
     int origin_y;
     char* function;
+    Node* ast;
+    List tokens;
     GLuint x_axis_color;
     GLuint y_axis_color;
 } Graph;

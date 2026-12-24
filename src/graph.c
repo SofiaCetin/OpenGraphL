@@ -1,5 +1,6 @@
 #include "graph.h"
 #include "misc.h"
+#include "script.h"
 
 Graph* create_graph(int scale, int origin_x, int origin_y, char* expr, GLuint x_axis_color, GLuint y_axis_color){
     Graph* new = malloc(sizeof *new);
@@ -10,6 +11,8 @@ Graph* create_graph(int scale, int origin_x, int origin_y, char* expr, GLuint x_
     new->origin_x = origin_x;
     new->origin_y = origin_y;
     new->function = expr;
+    new->tokens = expr_lexer(expr);
+    new->ast = (new->tokens != NULL) ? parse_expr(&new->tokens) : NULL;
     new->x_axis_color = x_axis_color;
     new->y_axis_color = y_axis_color;
     return new;
@@ -46,6 +49,19 @@ void draw_graph(Graph* graph){
     }
     drawVerticalLine(0, s_h, i, _rgb(255, 0, 0));
 
+    if (graph->ast != NULL){
+        for (int px = 0; px < s_w; px++){
+            double x_math = (double)(px - graph->origin_x) / graph->scale;
+            int skip = 0;
+            double y_math = get_point(graph->ast, x_math, &skip);
+            if (skip)
+                continue;
+            int py = graph->origin_y - (int)(y_math * graph->scale);
+            if (py >= 0 && py < s_h)
+                _put_pixel(px, py, _rgb(0, 0, 0));
+        }
+    }
+
     gl4dpScreenHasChanged();
 }
 
@@ -62,7 +78,7 @@ void change_graph_origin(Graph* graph, int new_x_origin, int new_y_origin){
 }
 
 void change_graph_scale(Graph* graph, int new_scale){
-    // On a limit range because of a segfault(might fix that later if possible)
+    // On a limit range because of possible segfaults
 
     if (new_scale > 2 && new_scale < 200){
         int old_scale = graph->scale;
@@ -80,6 +96,8 @@ void free_graph(Graph** graph){
         return;
     }
 
+    if ((*graph)->ast != NULL)
+        free_parsed_expr((*graph)->ast, &(*graph)->tokens);
     free(*graph);
     *graph = NULL;
 }

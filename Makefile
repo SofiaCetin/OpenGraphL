@@ -13,19 +13,28 @@ CHMOD = chmod
 CP = rsync -R
 # déclaration des options du compilateur
 CFLAGS = -Wall -O3
-CPPFLAGS = -I. -Iinclude
+CPPFLAGS = -I. -Iinclude -Iequation-parser/include
 LDFLAGS = -lm
 # définition des fichiers et dossiers
 PACKNAME = sc_00_03
 PROGNAME = opengraphl
 VERSION = 0.1
 distdir = $(PACKNAME)_$(PROGNAME)-$(VERSION)
-HEADERS = $(wildcard include/*.h)
+HEADERS = $(wildcard include/*.h) $(wildcard equation-parser/include/*.h)
 SOURCES = src/window.c \
-		  src/graph.c  \
-		  src/misc.c   \
-		  src/gui.c	   \
-		  src/script.c
+          src/graph.c  \
+          src/misc.c   \
+          src/gui.c    \
+          src/script.c \
+          equation-parser/src/lexer.c \
+          equation-parser/src/parser.c \
+          equation-parser/src/solver.c \
+          equation-parser/src/data_struct/list.c \
+          equation-parser/src/data_struct/stack.c \
+          equation-parser/src/data_struct/tree.c \
+          equation-parser/src/equations/linear.c \
+          equation-parser/src/utils/math_lib.c \
+          equation-parser/src/utils/mystr.c
 MSVCSRC = $(patsubst %,<ClCompile Include=\"%\\\" \\/>,$(SOURCES))
 OBJ = $(SOURCES:.c=.o)
 DOXYFILE = documentation/Doxyfile
