@@ -35,7 +35,7 @@ void draw_graph(Graph* graph){
 
     // Second step: draw the origins
 
-    //x axis
+    // x axis
     int i = 0;
     while (i != graph->origin_y && i < s_h){
         i++;
@@ -49,16 +49,26 @@ void draw_graph(Graph* graph){
     }
     drawVerticalLine(0, s_h, i, _rgb(255, 0, 0));
 
+    // Third step: draw the function
     if (graph->ast != NULL){
+        int prev_px = -1, prev_py = -1;
         for (int px = 0; px < s_w; px++){
             double x_math = (double)(px - graph->origin_x) / graph->scale;
             int skip = 0;
             double y_math = get_point(graph->ast, x_math, &skip);
-            if (skip)
+            if (skip){
+                prev_px = -1;
                 continue;
-            int py = graph->origin_y - (int)(y_math * graph->scale);
-            if (py >= 0 && py < s_h)
-                _put_pixel(px, py, _rgb(0, 0, 0));
+            }
+            int py = graph->origin_y - (int)round(y_math * graph->scale);
+            if (py >= 0 && py < s_h){
+                if (prev_px >= 0 && prev_py >= 0 && prev_py < s_h && abs(py - prev_py) < s_h)
+                    drawBresenhamLine(prev_px, prev_py, px, py, _rgb(0, 0, 0));
+                else
+                    _put_pixel(px, py, _rgb(0, 0, 0));
+            }
+            prev_px = px;
+            prev_py = py;
         }
     }
 
