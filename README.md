@@ -47,5 +47,5 @@ Quick description of how the project is organized.
 - [GL4D](https://github.com/noalien/GL4Dummies)
 - [GL4D documentation](https://gl4d.api8.fr/doxygen/html/index.html)
 - [SDL2](https://github.com/libsdl-org/SDL/tree/SDL2)
-- [Equation solver]()
-- [Bresenham's algorithm]()
+- [Equation solver](https://github.com/SofiaCetin/equation-solver)
+- [Bresenham's algorithm](https://fr.wikipedia.org/wiki/Algorithme_de_trac%C3%A9_de_segment_de_Bresenham)
