@@ -33,8 +33,9 @@ SOURCES = src/window.c \
           equation-parser/src/data_struct/stack.c \
           equation-parser/src/data_struct/tree.c \
           equation-parser/src/equations/linear.c \
+		  equation-parser/src/equations/quadratic.c \
           equation-parser/src/utils/math_lib.c \
-          equation-parser/src/utils/mystr.c
+          equation-parser/src/utils/mystr.c	   
 MSVCSRC = $(patsubst %,<ClCompile Include=\"%\\\" \\/>,$(SOURCES))
 OBJ = $(SOURCES:.c=.o)
 DOXYFILE = documentation/Doxyfile
