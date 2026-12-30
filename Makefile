@@ -16,7 +16,7 @@ CFLAGS = -Wall -O3
 CPPFLAGS = -I. -Iinclude -Iequation-parser/include
 LDFLAGS = -lm
 # définition des fichiers et dossiers
-PACKNAME = sc_00_03
+PACKNAME = cetin_sofia
 PROGNAME = opengraphl
 VERSION = 0.1
 distdir = $(PACKNAME)_$(PROGNAME)-$(VERSION)
