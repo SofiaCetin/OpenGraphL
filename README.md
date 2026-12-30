@@ -2,7 +2,7 @@
 
 A simple C application providing graph and functions representation with OpenGL using the GL4D module, with an interactive interface. The user is able to zoom in, zoom out, move around the graph, draw in the window, and reset their position, while seeing the function specified during execution.
 
-<img src="assets/readme-1.png">
+<img src="assets/readme-1.png" width=500 alt="Example image">
 
 ## Compilation and Execution
 
