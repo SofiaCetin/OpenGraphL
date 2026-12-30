@@ -39,8 +39,7 @@ SOURCES = src/window.c \
 MSVCSRC = $(patsubst %,<ClCompile Include=\"%\\\" \\/>,$(SOURCES))
 OBJ = $(SOURCES:.c=.o)
 DOXYFILE = documentation/Doxyfile
-VSCFILES = $(PROGNAME).vcxproj $(PROGNAME).sln
-EXTRAFILES = COPYING $(wildcard shaders/*.?s images/*.png) $(VSCFILES)
+EXTRAFILES = COPYING $(wildcard shaders/*.?s images/*.png)
 DISTFILES = $(SOURCES) Makefile $(HEADERS) $(DOXYFILE) $(EXTRAFILES)
 # Traitements automatiques pour ajout de chemins et options (ne pas modifier)
 ifneq (,$(shell ls -d /usr/local/include 2>/dev/null | tail -n 1))
@@ -87,11 +86,6 @@ doc: $(DOXYFILE)
 	  sed -e "s/PROJECT_NUMBER *=.*/PROJECT_NUMBER = $(VERSION)/" >> $<.new
 	mv -f $<.new $<
 	cd documentation && doxygen && cd ..
-msvc: $(VSCFILES)
-	@echo "Now these files ($?) already exist. If you wish to regenerate them, you should first delete them manually."  
-$(VSCFILES):
-	@echo "Generating $@ ..."
-	@cat $(GL4D_REPO)/Windows/templates/gl4dSample$(suffix $@) | sed -e "s/INSERT_PROJECT_NAME/$(PROGNAME)/g" | sed -e "s/INSERT_TARGET_NAME/$(PROGNAME)/" | sed -e "s/INSERT_SOURCE_FILES/$(MSVCSRC)/" > $@
 clean:
 	@$(RM) -r $(PROGNAME) $(OBJ) *~ $(distdir).tgz $(distdir).zip gmon.out	\
 	  core.* documentation/*~ shaders/*~ documentation/html
