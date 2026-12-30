@@ -1,3 +1,6 @@
+#ifndef GUI_H
+#define GUI_H
+
 #include "tiny4D.h"
 
 #define NB_BUTTONS 4
@@ -37,3 +40,5 @@ void free_button(Button* btn);
 Toolbar* create_toolbar(int x, int y, int spacing);
 void draw_toolbar(Toolbar* tbar);
 void free_toolbar(Toolbar** tbar);
+
+#endif

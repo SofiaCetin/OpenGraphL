@@ -60,7 +60,7 @@ int main(int argc, char ** argv) {
     default_scale = 20;
     default_x = gl4dpGetWidth() / 2;
     default_y = gl4dpGetHeight() / 2;
-    graph = create_graph(default_scale, default_x, default_y, argv[1], _rgb(255, 255, 255), _rgb(255, 255, 255));
+    graph = create_graph(default_scale, default_x, default_y, argv[1], _rgb(0, 0, 255), _rgb(255, 0, 0));
     toolbar = create_toolbar((WIDTH - (BUTTONS_WIDTH * NB_BUTTONS) - (tb_spacing * (NB_BUTTONS - 1))) - 5, 5, tb_spacing);
 
     I_zoom_in = bmp_to_tab("assets/plus.bmp", &icon_w, &icon_h);

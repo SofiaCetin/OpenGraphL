@@ -36,19 +36,14 @@ void draw_graph(Graph* graph){
     // Second step: draw the origins
 
     // x axis
-    int i = 0;
-    while (i != graph->origin_y && i < s_h){
-        i++;
+    if (graph->origin_y >= 0 && graph->origin_y < s_h){
+        drawHorizontalLine(0, s_w, graph->origin_y, graph->x_axis_color);
     }
-    drawHorizontalLine(0, s_w, i, _rgb(0, 0, 255));
-
     // y axis
-    i = 0;
-    while (i != graph->origin_x && i < s_w){
-        i++;
+    if (graph->origin_x >= 0 && graph->origin_x < s_w){
+        drawVerticalLine(0, s_h, graph->origin_x, graph->y_axis_color);
     }
-    drawVerticalLine(0, s_h, i, _rgb(255, 0, 0));
-
+    
     // Third step: draw the function
     if (graph->ast != NULL){
         int prev_px = -1, prev_py = -1;
