@@ -60,7 +60,7 @@ void draw_graph(Graph* graph){
                 prev_px = -1;
                 continue;
             }
-            int py = graph->origin_y - (int)round(y_math * graph->scale);
+            int py = graph->origin_y + (int)round(y_math * graph->scale);
             if (py >= 0 && py < s_h){
                 if (prev_px >= 0 && prev_py >= 0 && prev_py < s_h && abs(py - prev_py) < s_h)
                     drawBresenhamLine(prev_px, prev_py, px, py, _rgb(0, 0, 0));
